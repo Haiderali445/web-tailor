@@ -1,6 +1,6 @@
 {
-  "name": "Maham's Tailorshop — Bespoke Marketplace",
-  "short_name": "Maham's Tailorshop",
+  "name": "Bespoke Tailorshop — Marketplace",
+  "short_name": "Bespoke Tailorshop",
   "description": "Bespoke clothing marketplace. Browse made-to-measure designs from your tailor.",
   "start_url": "/",
   "display": "standalone",

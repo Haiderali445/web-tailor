@@ -1,7 +1,7 @@
 export function GlobalWhatsAppButton() {
   const handleClick = () => {
     const phoneNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "923001234567";
-    const message = "Hi Maham, I'm visiting your tailor shop and would like to discuss custom measurements and designs.";
+    const message = "Hi, I'm visiting your tailor shop and would like to discuss custom measurements and designs.";
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
   };

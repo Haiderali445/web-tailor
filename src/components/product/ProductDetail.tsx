@@ -20,7 +20,7 @@ export default function ProductDetail({ product, onClose }: ProductDetailProps) 
 
   const handleWhatsAppClick = () => {
     const phoneNumber = import.meta.env.VITE_WHATSAPP_NUMBER || "923001234567";
-    const message = `Hi Maham, I'm interested in the ${product.title}. I'd love to discuss custom measurements and pricing.`;
+    const message = `Hi, I'm interested in the ${product.title}. I'd love to discuss custom measurements and pricing.`;
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
   };

@@ -50,7 +50,7 @@ export function ShopFooter({ onAdminClick }: ShopFooterProps) {
 
         {/* Copyright & Rights */}
         <div className="text-[11px] text-cream-100/60 pt-3 border-t border-gold/15 w-full flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p>© {new Date().getFullYear()} Maham's Tailorshop. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Bespoke Tailorshop. All rights reserved.</p>
           <p className="tracking-wide uppercase text-[9px] text-gold-light">Designed for Excellence</p>
         </div>
       </div>

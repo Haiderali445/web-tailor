@@ -49,6 +49,7 @@ function MarketplaceView() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100/60 text-rose-900 text-[10px] font-bold tracking-widest uppercase mb-3 border border-rose-200/40">
             <span>✦</span> Handcrafted Collection <span>✦</span>
           </div>
+          <p className="font-serif text-lg text-rose-900 tracking-wide font-medium">Bespoke Tailorshop</p>
           <h2 className="font-serif text-3xl sm:text-4xl text-rose-950 tracking-tight font-bold">Designed to Impress</h2>
           <p className="text-xs sm:text-sm text-stone-600 mt-2 font-light max-w-md">
             Explore our curated lookbook of custom-tailored traditional wear. Tap any design to view details or inquire instantly.

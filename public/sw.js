@@ -1,4 +1,4 @@
-const CACHE_NAME = "mehiwsh-tailorshop-v2";
+const CACHE_NAME = "bespoke-tailorshop-v1";
 const STATIC_ASSETS = ["/", "/index.html", "/manifest.json"];
 
 self.addEventListener("install", (event) => {
