@@ -7,6 +7,8 @@
 
 A premium digital catalog and administrative portal for custom-fitted traditional attire, designed around a luxurious **Rose & Cream** boutique lookbook aesthetic. This production-ready Progressive Web App (PWA) template offers public catalogs with instant WhatsApp chat channels for customers, and a secured, background-optimized administrative portal for tailors.
 
+
+live Demo [demo](https://mehish-tailors.netlify.app/)
 ---
 
 ## 🏗️ Architectural Layer Design
