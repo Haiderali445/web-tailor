@@ -140,4 +140,41 @@ npm run build
 
 ---
 
+## 👥 Contribution & Branching Workflow
+
+To avoid merge conflicts and keep the production branch stable, all contributors should follow this workflow:
+
+### 1. Create a Separate Branch
+Before writing any code, pull the latest changes from `main` and check out a new, descriptive branch:
+```bash
+git checkout main
+git pull origin main
+git checkout -b feature/your-feature-name
+# Or for fixes:
+git checkout -b bugfix/description-of-fix
+```
+
+### 2. Customizing for Local Development
+- **Environment Settings:** Copy `.env.example` to `.env` and fill in your own Firebase project credentials.
+- **Custom Branding:** Customize the storefront name, metadata, or contact settings for your own instance:
+  - Header branding in [`ShopHeader.tsx`](file:///c:/projects/project-bolt-sb1-y1nu8anx/project/src/components/site/ShopHeader.tsx)
+  - Footer copyright in [`ShopFooter.tsx`](file:///c:/projects/project-bolt-sb1-y1nu8anx/project/src/components/site/ShopFooter.tsx)
+  - App metadata/titles in [`index.html`](file:///c:/projects/project-bolt-sb1-y1nu8anx/project/index.html) and [`manifest.json`](file:///c:/projects/project-bolt-sb1-y1nu8anx/project/public/manifest.json)
+  - Custom WhatsApp phone number in your `.env` under `VITE_WHATSAPP_NUMBER`.
+
+### 3. Pushing Changes & Creating Pull Requests
+Once your changes are complete and compile successfully (verify with `npm run typecheck`):
+1. Stage and commit your changes:
+   ```bash
+   git add .
+   git commit -m "feat: short description of your changes"
+   ```
+2. Push your feature branch to the remote repository:
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+3. Go to the GitHub repository page and open a **Pull Request (PR)** against the `main` branch. This allows team members to review the changes before merging, keeping the primary repository history clean and conflict-free.
+
+---
+
 License under [MIT License](LICENSE).
