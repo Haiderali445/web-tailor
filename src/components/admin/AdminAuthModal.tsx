@@ -71,7 +71,6 @@ export default function AdminAuthModal({ open, onClose, onSuccess }: AdminAuthMo
           <input
             ref={inputRef}
             type="password"
-            inputMode="numeric"
             value={pin}
             onChange={(e) => setPin(e.target.value)}
             placeholder="Password"

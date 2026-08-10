@@ -13,7 +13,7 @@ export function ShopHeader({ loading, onRefresh }: ShopHeaderProps) {
           </div>
           <div>
             <span className="text-[8px] text-gold-dark uppercase tracking-[0.2em] font-bold block leading-none">Home Atelier</span>
-            <h1 className="font-serif text-sm sm:text-base text-rose-950 tracking-wide font-bold">Mehwish's Tailorshop</h1>
+            <h1 className="font-serif text-sm sm:text-base text-rose-950 tracking-wide font-bold">Tailorshop</h1>
           </div>
         </div>
         

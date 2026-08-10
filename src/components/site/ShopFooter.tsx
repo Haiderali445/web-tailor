@@ -12,7 +12,7 @@ export function ShopFooter({ onAdminClick }: ShopFooterProps) {
         </div>
         
         <div>
-          <h3 className="font-serif text-lg text-cream-50 tracking-widest uppercase font-bold">Mehwish's Tailorshop</h3>
+          <h3 className="font-serif text-lg text-cream-50 tracking-widest uppercase font-bold">Tailorshop</h3>
           <p className="text-xs text-cream-100/70 mt-1 max-w-sm leading-relaxed font-light">
             Home atelier crafting exquisite custom-fitted traditional wear with meticulous precision and heritage artistry.
           </p>
