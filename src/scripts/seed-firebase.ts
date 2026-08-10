@@ -1,14 +1,50 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore, collection, getDocs, deleteDoc, doc, addDoc, serverTimestamp } from "firebase/firestore";
+import * as fs from "fs";
+import * as path from "path";
+
+// Simple robust helper to parse and load .env file variables in a Node runtime
+function loadEnv() {
+  const envPath = path.resolve(process.cwd(), ".env");
+  if (!fs.existsSync(envPath)) {
+    console.error("Warning: No .env file found at " + envPath);
+    return;
+  }
+  const content = fs.readFileSync(envPath, "utf-8");
+  for (const line of content.split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const match = trimmed.match(/^([^=]+)=(.*)$/);
+    if (match) {
+      const key = match[1].trim();
+      let val = match[2].trim();
+      // Strip surrounding quotes
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      process.env[key] = val;
+    }
+  }
+}
+
+// Load configurations
+loadEnv();
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB4PWTqnPvdrnZ5HTYO56xoXmKCqdLjvzE",
-  authDomain: "web-tailor.firebaseapp.com",
-  projectId: "web-tailor",
-  storageBucket: "web-tailor.firebasestorage.app",
-  messagingSenderId: "921361772972",
-  appId: "1:921361772972:web:81c7f2416dea8302040a09",
+  apiKey: process.env.VITE_FIREBASE_API_KEY,
+  authDomain: process.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.VITE_FIREBASE_APP_ID,
 };
+
+// Validate that essential keys are present
+if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
+  console.error("Error: Firebase credentials are missing in your .env file.");
+  console.error("Please copy .env.example to .env and populate it with your project settings.");
+  process.exit(1);
+}
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -96,7 +132,7 @@ async function clearAndSeedDarzi() {
     await Promise.all(deletePromises);
     console.log(`Removed ${querySnapshot.size} old product(s).`);
 
-    console.log("Seeding Maham's Home Darzi collection...");
+    console.log("Seeding Catalog collection...");
     for (const product of ladiesDarziProducts) {
       await addDoc(collection(db, "products"), {
         ...product,
@@ -105,10 +141,10 @@ async function clearAndSeedDarzi() {
       });
       console.log(`Stitched & Listed: ${product.title}`);
     }
-    console.log("Catalog successfully updated to local female home darzi styles!");
+    console.log("Catalog successfully updated to local styles!");
   } catch (err: unknown) {
     const errorMessage = err instanceof Error ? err.message : String(err);
-    console.error("Failed to seed darzi items:", errorMessage);
+    console.error("Failed to seed items:", errorMessage);
   }
 }
 
